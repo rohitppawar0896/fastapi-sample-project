@@ -8,4 +8,12 @@ Day 1 - I have created one api to diply some text on home page
     Then created one python file and imported a fastapi and created one application using fastapi.
     after that created a Get method for home page path with the function displaying Welcome message.
 
+Day 2 : Created Product Class and tried to fetch all products.
+    Used Swagger just by adding docs in url. this will show all apis we have created. Swagger comes with fastapi.
+    created api to 
+        display all products  
+        Get products by id
+        update a product
+        delete a product 
+        add a product
 
