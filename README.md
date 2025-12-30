@@ -1,2 +1,11 @@
 # fastapi-sample-project
 learning fastapi
+
+
+Day 1 - I have created one api to diply some text on home page
+    I have created our own virtual enviroment to run our projrct and install the dependencies for this project only. "python -m vevv myenv" myeve is name for my virtual environment.
+    I have installed fast api using "pip install fastapi uvicorn".
+    Then created one python file and imported a fastapi and created one application using fastapi.
+    after that created a Get method for home page path with the function displaying Welcome message.
+
+
