@@ -17,3 +17,5 @@ Day 2 : Created Product Class and tried to fetch all products.
         delete a product 
         add a product
 
+Day 3 : Created Database connection and fetch product data from database. Used sqlalchemy and postgresql.
+    

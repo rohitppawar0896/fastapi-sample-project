@@ -1,8 +1,12 @@
-from fastapi import FastAPI
-
+from fastapi import FastAPI, Depends
 from models import product
+from database_config import session, engine
+import database_models
+from sqlalchemy.orm import Session
 
 app = FastAPI()
+
+database_models.Base.metadata.create_all(bind=engine)
 
 products = [
     product(id=1, name="Mobile", description="Budget friendly Phone",
@@ -12,14 +16,37 @@ products = [
 ]
 
 
+def get_db():
+    db = session()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+def init_db():
+    db = session()
+
+    count = db.query(database_models.product).count
+
+    if count == 0:
+        for product in products:
+            db.add(database_models.product(**product.model_dump()))
+        db.commit()
+
+
+init_db()
+
+
 @app.get("/")
 def greet():
     return "Welcome to home page"
 
 
 @app.get("/products")
-def all_products():
-    return products
+def get_all_products(db: Session = Depends(get_db)):
+    db_products = db.query(database_models.product).all()
+    return db_products
 
 
 @app.get("/products/{id}")
