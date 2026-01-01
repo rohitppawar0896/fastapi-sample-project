@@ -1,10 +1,17 @@
 from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
 from models import product
 from database_config import session, engine
 import database_models
 from sqlalchemy.orm import Session
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins="http://localhost:3000",
+    allow_methods=["*"]
+)
 
 database_models.Base.metadata.create_all(bind=engine)
 
@@ -71,7 +78,7 @@ def add_product(product: product, db: Session = Depends(get_db)):
     return product
 
 
-@app.put("/products")
+@app.put("/products/{id}")
 def update_product(id: int, product: product, db: Session = Depends(get_db)):
     db_product = db.query(database_models.product).filter(
         database_models.product.id == id).first()
@@ -86,7 +93,7 @@ def update_product(id: int, product: product, db: Session = Depends(get_db)):
         return "Product not found"
 
 
-@app.delete("/products")
+@app.delete("/products/{id}")
 def delete_product(id: int, db: Session = Depends(get_db)):
     db_product = db.query(database_models.product).filter(
         database_models.product.id == id).first()

@@ -25,3 +25,5 @@ Day 4 : Created apis to fetch product by id from database.
     Add product in database.
     Update the product in database.
     deleted the product from database.
+
+    Also Integrated the frontend with backend.
