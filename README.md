@@ -18,4 +18,10 @@ Day 2 : Created Product Class and tried to fetch all products.
         add a product
 
 Day 3 : Created Database connection and fetch product data from database. Used sqlalchemy and postgresql.
-    
+    Created an api to get all products
+
+
+Day 4 : Created apis to fetch product by id from database.
+    Add product in database.
+    Update the product in database.
+    deleted the product from database.

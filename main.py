@@ -42,43 +42,56 @@ init_db()
 def greet():
     return "Welcome to home page"
 
+# get all products
+
 
 @app.get("/products")
 def get_all_products(db: Session = Depends(get_db)):
     db_products = db.query(database_models.product).all()
     return db_products
 
+# get product by id
+
 
 @app.get("/products/{id}")
-def get_product_by_id(id: int):
-    for product in products:
-        if product.id == id:
-            return product
-
+def get_product_by_id(id: int, db: Session = Depends(get_db)):
+    db_product = db.query(database_models.product).filter(
+        database_models.product.id == id).first()
+    if db_product:
+        return db_product
     return "Product Not found"
+
+# add product
 
 
 @app.post("/products")
-def add_product(product: product):
-    products.append(product)
+def add_product(product: product, db: Session = Depends(get_db)):
+    db.add(database_models.product(**product.model_dump()))
+    db.commit()
     return product
 
 
 @app.put("/products")
-def update_product(id: int, product: product):
-    for p in range(len(products)):
-        if products[p].id == id:
-            products[p] = product
-            return "Product Updated"
-
-    return "Product not found"
+def update_product(id: int, product: product, db: Session = Depends(get_db)):
+    db_product = db.query(database_models.product).filter(
+        database_models.product.id == id).first()
+    if db_product:
+        db_product.name = product.name
+        db_product.description = product.description
+        db_product.price = product.price
+        db_product.quantity = product.quantity
+        db.commit()
+        return "product updated"
+    else:
+        return "Product not found"
 
 
 @app.delete("/products")
-def delete_product(id: int):
-    for i in range(len(products)):
-        if products[i].id == id:
-            del products[i]
-            return "Product deleted"
-
+def delete_product(id: int, db: Session = Depends(get_db)):
+    db_product = db.query(database_models.product).filter(
+        database_models.product.id == id).first()
+    if db_product:
+        db.delete(db_product)
+        db.commit()
+        return "Product Deleted"
     return "Product not found"
